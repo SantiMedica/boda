@@ -515,32 +515,103 @@
                         <input type="text" id="children" name="children" data-i18n-placeholder="q4Placeholder" placeholder="Ej: Andrés - 7 años" class="w-full bg-white/80 border-2 border-shire-parchmentBorder rounded-lg px-4 py-3 text-shire-wood font-body text-lg focus:outline-none focus:border-shire-gold">
                     </div>
 
-                    <!-- 5. Menú y Alergias (Obligatorio el selector) -->
+                    <!-- 5. Menú (Selección Múltiple + Cantidad 1-5) y Alergias -->
                     <div>
-                        <label class="block font-fantasy text-shire-wood text-lg mb-2" for="diet">
+                        <label class="block font-fantasy text-shire-wood text-lg mb-2">
                             <i class="fas fa-utensils text-shire-ruby mr-2"></i> <span data-i18n="q5Label">Hay venenos sutiles que nublan el festín y hierbas que no todos los estómagos toleran. Dinos si tenéis alguna preferencia o si algún alimento os causa debilidad: (*)</span>
                         </label>
-                        
-                        <select id="diet" name="diet" required class="w-full bg-white/80 border-2 border-shire-parchmentBorder rounded-lg px-4 py-3 text-shire-wood font-body text-lg focus:outline-none focus:border-shire-gold">
-                            <option value="" disabled selected data-i18n="dietDefault">Selecciona tu tipo de menú...</option>
-                            <option value="Estándar" data-i18n="dietStandard">Menú Estándar de La Comarca</option>
-                            <option value="Vegetariano" data-i18n="dietVeg">Menú Vegetariano de Rivendel</option>
-                            <option value="Vegano" data-i18n="dietVegan">Menú Vegano de Lorien</option>
-                            <option value="Alergias" data-i18n="dietAllergies">Alergias / Intolerancias (Especificar abajo)</option>
-                        </select>
+                        <p data-i18n="dietMultipleHint" class="text-sm italic text-shire-woodlight mb-3">
+                            Puedes seleccionar uno o más menús e indicar la cantidad (de 1 a 5) para cada uno.
+                        </p>
 
-                        <div id="allergies-container" class="mt-3 hidden">
-                            <label for="allergies-details" class="block font-fantasy text-shire-wood text-sm mb-1">
-                                <i class="fas fa-exclamation-triangle text-shire-ruby mr-1"></i> <span data-i18n="allergiesLabel">Especifica tus alergias o intolerancias: (*)</span>
-                            </label>
-                            <textarea 
-                                id="allergies-details" 
-                                name="allergies_details" 
-                                rows="3" 
-                                data-i18n-placeholder="allergiesPlaceholder"
-                                placeholder="Ejemplo: Intolerancia a la lactosa, alergia a los frutos secos..." 
-                                class="w-full bg-white/80 border-2 border-shire-parchmentBorder rounded-lg px-4 py-2 text-shire-wood font-body text-base focus:outline-none focus:border-shire-gold placeholder:text-shire-wood/50 resize-y"
-                            ></textarea>
+                        <div id="diet-options-list" class="space-y-3">
+                            <!-- Menú Estándar -->
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3 bg-white/80 border-2 border-shire-parchmentBorder rounded-lg hover:border-shire-gold transition-colors">
+                                <label class="flex items-center gap-3 cursor-pointer flex-1">
+                                    <input type="checkbox" class="diet-checkbox w-4 h-4 text-shire-gold focus:ring-shire-gold rounded" data-menu-key="Estándar" data-qty-id="qty-standard">
+                                    <span data-i18n="dietStandard" class="text-shire-wood font-body text-lg">Menú Estándar de La Comarca</span>
+                                </label>
+                                <div id="wrap-qty-standard" class="hidden items-center gap-2">
+                                    <label for="qty-standard" data-i18n="qtyLabel" class="font-fantasy text-xs text-shire-wood">Cantidad:</label>
+                                    <select id="qty-standard" class="diet-qty bg-white border-2 border-shire-parchmentBorder rounded-md px-2.5 py-1 text-shire-wood font-body text-base focus:outline-none focus:border-shire-gold">
+                                        <option value="1" selected>1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                        <option value="5">5</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Menú Vegetariano -->
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3 bg-white/80 border-2 border-shire-parchmentBorder rounded-lg hover:border-shire-gold transition-colors">
+                                <label class="flex items-center gap-3 cursor-pointer flex-1">
+                                    <input type="checkbox" class="diet-checkbox w-4 h-4 text-shire-gold focus:ring-shire-gold rounded" data-menu-key="Vegetariano" data-qty-id="qty-veg">
+                                    <span data-i18n="dietVeg" class="text-shire-wood font-body text-lg">Menú Vegetariano de Rivendel</span>
+                                </label>
+                                <div id="wrap-qty-veg" class="hidden items-center gap-2">
+                                    <label for="qty-veg" data-i18n="qtyLabel" class="font-fantasy text-xs text-shire-wood">Cantidad:</label>
+                                    <select id="qty-veg" class="diet-qty bg-white border-2 border-shire-parchmentBorder rounded-md px-2.5 py-1 text-shire-wood font-body text-base focus:outline-none focus:border-shire-gold">
+                                        <option value="1" selected>1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                        <option value="5">5</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Menú Infantil (antes Menú Vegano) -->
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3 bg-white/80 border-2 border-shire-parchmentBorder rounded-lg hover:border-shire-gold transition-colors">
+                                <label class="flex items-center gap-3 cursor-pointer flex-1">
+                                    <input type="checkbox" class="diet-checkbox w-4 h-4 text-shire-gold focus:ring-shire-gold rounded" data-menu-key="Infantil" data-qty-id="qty-kids">
+                                    <span data-i18n="dietKids" class="text-shire-wood font-body text-lg">Menú Infantil</span>
+                                </label>
+                                <div id="wrap-qty-kids" class="hidden items-center gap-2">
+                                    <label for="qty-kids" data-i18n="qtyLabel" class="font-fantasy text-xs text-shire-wood">Cantidad:</label>
+                                    <select id="qty-kids" class="diet-qty bg-white border-2 border-shire-parchmentBorder rounded-md px-2.5 py-1 text-shire-wood font-body text-base focus:outline-none focus:border-shire-gold">
+                                        <option value="1" selected>1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                        <option value="5">5</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Alergias / Intolerancias -->
+                            <div class="p-3 bg-white/80 border-2 border-shire-parchmentBorder rounded-lg hover:border-shire-gold transition-colors space-y-3">
+                                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                                    <label class="flex items-center gap-3 cursor-pointer flex-1">
+                                        <input type="checkbox" id="diet-allergies-checkbox" class="diet-checkbox w-4 h-4 text-shire-gold focus:ring-shire-gold rounded" data-menu-key="Alergias" data-qty-id="qty-allergies">
+                                        <span data-i18n="dietAllergies" class="text-shire-wood font-body text-lg">Alergias / Intolerancias (Especificar abajo)</span>
+                                    </label>
+                                    <div id="wrap-qty-allergies" class="hidden items-center gap-2">
+                                        <label for="qty-allergies" data-i18n="qtyLabel" class="font-fantasy text-xs text-shire-wood">Cantidad:</label>
+                                        <select id="qty-allergies" class="diet-qty bg-white border-2 border-shire-parchmentBorder rounded-md px-2.5 py-1 text-shire-wood font-body text-base focus:outline-none focus:border-shire-gold">
+                                            <option value="1" selected>1</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5">5</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div id="allergies-container" class="hidden pt-1">
+                                    <label for="allergies-details" class="block font-fantasy text-shire-wood text-sm mb-1">
+                                        <i class="fas fa-exclamation-triangle text-shire-ruby mr-1"></i> <span data-i18n="allergiesLabel">Especifica tus alergias o intolerancias: (*)</span>
+                                    </label>
+                                    <textarea 
+                                        id="allergies-details" 
+                                        name="allergies_details" 
+                                        rows="3" 
+                                        data-i18n-placeholder="allergiesPlaceholder"
+                                        placeholder="Ejemplo: Intolerancia a la lactosa, alergia a los frutos secos..." 
+                                        class="w-full bg-white/90 border-2 border-shire-parchmentBorder rounded-lg px-4 py-2 text-shire-wood font-body text-base focus:outline-none focus:border-shire-gold placeholder:text-shire-wood/50 resize-y"
+                                    ></textarea>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -875,10 +946,11 @@
                 q4Label: '¿Te acompañan pequeños medianos en esta jornada? Desvela sus nombres y los inviernos que han contemplado.',
                 q4Placeholder: 'Ej: Andrés - 7 años',
                 q5Label: 'Hay venenos sutiles que nublan el festín y hierbas que no todos los estómagos toleran. Dinos si tenéis alguna preferencia o si algún alimento os causa debilidad: (*)',
-                dietDefault: 'Selecciona tu tipo de menú...',
+                dietMultipleHint: 'Puedes seleccionar uno o más menús e indicar la cantidad (de 1 a 5) para cada uno.',
+                qtyLabel: 'Cantidad:',
                 dietStandard: 'Menú Estándar de La Comarca',
                 dietVeg: 'Menú Vegetariano de Rivendel',
-                dietVegan: 'Menú Vegano de Lorien',
+                dietKids: 'Menú Infantil',
                 dietAllergies: 'Alergias / Intolerancias (Especificar abajo)',
                 allergiesLabel: 'Especifica tus alergias o intolerancias: (*)',
                 allergiesPlaceholder: 'Ejemplo: Intolerancia a la lactosa, alergia a los frutos secos...',
@@ -919,6 +991,8 @@
                 ibanSoon: 'Próximamente',
                 footerDate: 'Santiago & Jenifer • 29 de Mayo de 2027',
                 footerQuote: '«El Camino sigue y sigue, desde la puerta donde comenzó. Ahora un nuevo sendero se abre ante nosotros, y lo recorreremos juntos, paso a paso.»',
+                alertMenuRequired: 'Por favor, selecciona al menos un menú e indica su cantidad.',
+                alertAllergiesRequired: 'Por favor, especifica tus alergias o intolerancias.',
                 alertError: 'Hubo un problema al enviar tu respuesta. Por favor, inténtalo de nuevo.',
                 alertNetwork: 'Error de red. Por favor, verifica tu conexión e inténtalo más tarde.'
             },
@@ -973,10 +1047,11 @@
                 q4Label: 'Are little Halflings accompanying you on this journey? Reveal their names and the winters they have seen.',
                 q4Placeholder: 'E.g., Andrew - 7 years old',
                 q5Label: 'Subtle poisons can cloud a feast, and certain herbs not every stomach can bear. Tell us if you have any dietary preferences or if any food causes you weakness: (*)',
-                dietDefault: 'Select your feast menu...',
+                dietMultipleHint: 'You can select one or more menus and specify the quantity (from 1 to 5) for each.',
+                qtyLabel: 'Quantity:',
                 dietStandard: 'Standard Shire Menu',
                 dietVeg: 'Rivendell Vegetarian Menu',
-                dietVegan: 'Lothlórien Vegan Menu',
+                dietKids: 'Kids Menu',
                 dietAllergies: 'Allergies / Intolerances (Specify below)',
                 allergiesLabel: 'Specify your allergies or intolerances: (*)',
                 allergiesPlaceholder: 'Example: Lactose intolerance, nut allergy...',
@@ -1017,6 +1092,8 @@
                 ibanSoon: 'Coming Soon',
                 footerDate: 'Santiago & Jenifer • May 29, 2027',
                 footerQuote: '«The Road goes ever on and on, down from the door where it began. Now a new path opens before us, and we shall walk it together, step by step.»',
+                alertMenuRequired: 'Please select at least one menu and specify its quantity.',
+                alertAllergiesRequired: 'Please specify your allergies or intolerances.',
                 alertError: 'There was a problem sending your response. Please try again.',
                 alertNetwork: 'Network error. Please check your connection and try again later.'
             }
@@ -1150,29 +1227,80 @@
         // FORMULARIO RSVP (FORMSPREE)
         // =========================================================================
         document.addEventListener('DOMContentLoaded', () => {
-            const dietSelect = document.getElementById('diet');
+            const checkboxes = document.querySelectorAll('.diet-checkbox');
+            const allergiesCheckbox = document.getElementById('diet-allergies-checkbox');
             const allergiesContainer = document.getElementById('allergies-container');
             const allergiesInput = document.getElementById('allergies-details');
 
-            function toggleAllergiesInput() {
-                if (dietSelect.value === 'Alergias') {
-                    allergiesContainer.classList.remove('hidden');
-                    allergiesInput.focus();
+            function syncDietUI(checkbox) {
+                const qtyId = checkbox.getAttribute('data-qty-id');
+                const qtySelect = document.getElementById(qtyId);
+                const qtyWrap = document.getElementById('wrap-' + qtyId);
+
+                if (checkbox.checked) {
+                    if (qtyWrap) {
+                        qtyWrap.classList.remove('hidden');
+                        qtyWrap.classList.add('flex');
+                    }
+                    if (qtySelect && !qtySelect.value) {
+                        qtySelect.value = '1';
+                    }
                 } else {
-                    allergiesContainer.classList.add('hidden');
-                    allergiesInput.value = '';
+                    if (qtyWrap) {
+                        qtyWrap.classList.add('hidden');
+                        qtyWrap.classList.remove('flex');
+                    }
+                    if (qtySelect) {
+                        qtySelect.value = '1';
+                    }
+                }
+
+                if (allergiesCheckbox && allergiesContainer) {
+                    if (allergiesCheckbox.checked) {
+                        allergiesContainer.classList.remove('hidden');
+                    } else {
+                        allergiesContainer.classList.add('hidden');
+                        if (allergiesInput) allergiesInput.value = '';
+                    }
                 }
             }
 
-            if (dietSelect && allergiesContainer) {
-                dietSelect.addEventListener('change', toggleAllergiesInput);
-                toggleAllergiesInput();
-            }
+            checkboxes.forEach(cb => {
+                cb.addEventListener('change', () => {
+                    syncDietUI(cb);
+                    if (cb === allergiesCheckbox && cb.checked && allergiesInput) {
+                        allergiesInput.focus();
+                    }
+                });
+                syncDietUI(cb);
+            });
         });
 
         async function handleRSVP(event) {
             event.preventDefault();
             const t = translations[currentLang];
+
+            const checkedMenus = Array.from(document.querySelectorAll('.diet-checkbox:checked'));
+            if (checkedMenus.length === 0) {
+                alert(t.alertMenuRequired);
+                document.getElementById('diet-options-list').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            const allergiesCheckbox = document.getElementById('diet-allergies-checkbox');
+            const allergiesInput = document.getElementById('allergies-details');
+            if (allergiesCheckbox && allergiesCheckbox.checked && allergiesInput.value.trim() === '') {
+                alert(t.alertAllergiesRequired);
+                allergiesInput.focus();
+                return;
+            }
+
+            const selectedMenusSummary = checkedMenus.map(cb => {
+                const key = cb.getAttribute('data-menu-key');
+                const qtyId = cb.getAttribute('data-qty-id');
+                const qty = document.getElementById(qtyId)?.value || '1';
+                return `${key} (x${qty})`;
+            }).join(', ');
 
             const attendanceRadio = document.querySelector('input[name="attendance"]:checked');
             const busRadio = document.querySelector('input[name="bus_option"]:checked');
@@ -1183,8 +1311,8 @@
                 asistencia: attendanceRadio ? attendanceRadio.value : 'No especificado',
                 acompañantes_adultos: document.getElementById('companions').value.trim() || 'Ninguno',
                 acompañantes_ninos: document.getElementById('children').value.trim() || 'Ninguno',
-                menu: document.getElementById('diet').value,
-                detalles_alergias: document.getElementById('allergies-details').value.trim() || 'N/A',
+                menu: selectedMenusSummary,
+                detalles_alergias: (allergiesCheckbox && allergiesCheckbox.checked && allergiesInput.value.trim()) ? allergiesInput.value.trim() : 'N/A',
                 autobus_caravana: busRadio ? busRadio.value : 'No especificado',
                 hotel_fecha_llegada: document.getElementById('date-from').value || 'No precisa',
                 hotel_fecha_salida: document.getElementById('date-to').value || 'No precisa',
@@ -1221,6 +1349,14 @@
         function resetForm() {
             const form = document.getElementById('rsvp-form');
             form.reset();
+            document.querySelectorAll('.diet-checkbox').forEach(cb => {
+                const qtyId = cb.getAttribute('data-qty-id');
+                const qtyWrap = document.getElementById('wrap-' + qtyId);
+                if (qtyWrap) {
+                    qtyWrap.classList.add('hidden');
+                    qtyWrap.classList.remove('flex');
+                }
+            });
             document.getElementById('allergies-container').classList.add('hidden');
             document.getElementById('rsvp-success').classList.add('hidden');
             form.classList.remove('hidden');
